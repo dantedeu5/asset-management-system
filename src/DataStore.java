@@ -192,16 +192,12 @@ public class DataStore {
                 assets = fileManager.loadAssets();
                 assignments = fileManager.loadAssignments();
                 maintenanceRecords = fileManager.loadMaintenance();
-            } else {
-                loadSampleData();
-                save();
             }
         } catch (IOException | RuntimeException e) {
-            System.out.println("Could not read saved data (" + e.getMessage() + "). Using sample data.");
+            System.out.println("Could not read saved data (" + e.getMessage() + "). Starting empty.");
             assets = new ArrayList<>();
             assignments = new ArrayList<>();
             maintenanceRecords = new ArrayList<>();
-            loadSampleData();
         }
     }
 
@@ -210,26 +206,6 @@ public class DataStore {
             fileManager.saveAll(assets, assignments, maintenanceRecords);
         } catch (IOException e) {
             System.out.println("Could not save data: " + e.getMessage());
-        }
-    }
-
-    public void loadSampleData() {
-        assets.add(new Asset("AST-001", "Dell Latitude 5440", "DL5440-88213", "Laptop", "Good", "IT Office", "Available"));
-        assets.add(new Asset("AST-002", "Lenovo ThinkPad E14", "LTE14-20931", "Laptop", "New", "IT Office", "Available"));
-        assets.add(new Asset("AST-003", "Epson EB-X51 Projector", "EPX51-10042", "Projector", "Fair", "Room 301", "Available"));
-        assets.add(new Asset("AST-004", "HP LaserJet M211", "HPM211-55320", "Printer", "Good", "Registrar", "Available"));
-        assets.add(new Asset("AST-005", "Acer Veriton Desktop", "ACV-77310", "Desktop", "Good", "Accounting", "Available"));
-        assets.add(new Asset("AST-006", "TP-Link Archer Router", "TPA-40118", "Network Device", "Good", "Server Room", "Available"));
-        assets.add(new Asset("AST-007", "Office Swivel Chair", "CHR-00912", "Furniture", "Poor", "Storage Room", "Available"));
-        assets.add(new Asset("AST-008", "Canon PIXMA G3010", "CPG-31555", "Printer", "Fair", "HR Office", "Available"));
-
-        try {
-            assignAsset("AST-001", "Maria Santos (HR)");
-            assignAsset("AST-005", "Accounting Department");
-            sendToMaintenance("AST-003", "Lamp does not turn on", 1500);
-            disposeAsset("AST-007");
-        } catch (AssetException e) {
-            System.out.println("Sample data problem: " + e.getMessage());
         }
     }
 
