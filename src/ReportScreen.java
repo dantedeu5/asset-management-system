@@ -24,13 +24,11 @@ public class ReportScreen extends BaseScreen {
     public ReportScreen(Dashboard dashboard, DataStore store) {
         super("Reports", dashboard, store);
 
-        JButton btnGenerate = new JButton("Generate");
         JButton btnSave = new JButton("Save to File");
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(new JLabel("Report:"));
         top.add(cmbReport);
-        top.add(btnGenerate);
         top.add(btnSave);
 
         txtReport.setEditable(false);
@@ -42,7 +40,6 @@ public class ReportScreen extends BaseScreen {
         content.add(new JScrollPane(txtReport), BorderLayout.CENTER);
         add(content, BorderLayout.CENTER);
 
-        btnGenerate.addActionListener(e -> generate());
         cmbReport.addActionListener(e -> generate());
         btnSave.addActionListener(e -> saveToFile());
 
