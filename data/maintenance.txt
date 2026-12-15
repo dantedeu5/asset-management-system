@@ -1,0 +1,1 @@
+AST-003|Lamp does not turn on|1500.0|2026-12-13|

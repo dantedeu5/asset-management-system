@@ -1,0 +1,8 @@
+AST-001|Dell Latitude 5440|DL5440-88213|Laptop|Good|IT Office|In Use
+AST-002|Lenovo ThinkPad E14|LTE14-20931|Laptop|New|IT Office|Available
+AST-003|Epson EB-X51 Projector|EPX51-10042|Projector|Fair|Room 301|Under Repair
+AST-004|HP LaserJet M211|HPM211-55320|Printer|Good|Registrar|Available
+AST-005|Acer Veriton Desktop|ACV-77310|Desktop|Good|Accounting|In Use
+AST-006|TP-Link Archer Router|TPA-40118|Network Device|Good|Server Room|Available
+AST-007|Office Swivel Chair|CHR-00912|Furniture|Poor|Storage Room|Disposed
+AST-008|Canon PIXMA G3010|CPG-31555|Printer|Fair|HR Office|Available
